@@ -73,7 +73,7 @@ function updatePitch(now) {
     pitch.semis = sorted[sorted.length >> 1];
     pitch.voiced = true;
     pitch.lastVoiced = now;
-  } else if (now - pitch.lastVoiced > 150) {
+  } else if (now - pitch.lastVoiced > 250) { // bridge the detector's short dropouts
     pitch.voiced = false;
     pitch.hist.length = 0;
   }
@@ -98,6 +98,7 @@ const game = new Surang({
   beat: () => 60 / TEMPOS.find((t) => t.id === S.tempo).bpm,
   onStage: (i) => { S.stage = i; save(); },
   onFinish: showResult,
+  topInset: () => 48, // room for the title
 });
 window.surang = { game, settings: S, simulate: (f) => detector && detector.simulate(f) };
 

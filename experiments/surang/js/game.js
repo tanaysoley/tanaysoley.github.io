@@ -14,9 +14,16 @@ const PAD_LEN = 1.0;        // seconds of singing to cross a pad
 const JOINT = 0.55;         // width of a vertical shaft, in beats...
 const JOINT_MAX_FRAC = 0.8; // ...but at most this fraction of the shorter swar
 const TOOTH_MIN = 0.5;      // seconds; thinner rock between two shafts is opened up
-const HANG = 0.5;           // seconds of silence before the ball starts to drop
-const GRAVITY = 25;         // semitones / s², so the drop starts gently
+// Going quiet: the ball sinks with an acceleration that grows from zero, so
+// it drifts off its line gently and then falls (y = SINK·t³/6: 0.02 semitones
+// after 0.3 s, 0.11 after 0.5 s, 0.31 after 0.7 s).
+const SINK = 5.5;           // semitones / s³
+const FALL_MAX = 30;        // semitones / s, top falling speed
 const FOLLOW = 0.05;        // ball → pitch smoothing time constant, seconds
+const RETURN = 0.15;        // ...slower just after the voice comes back, easing to FOLLOW
+const RETURN_TIME = 0.3;    // seconds that slower return lasts
+const SPEED_UP = 0.12;      // seconds from standing to full forward speed
+const SLOW_DOWN = 0.2;      // seconds from full speed to standing (a short glide)
 const FAIL_TIME = 0.8;
 const GUTTER = 30;          // px, lane labels on the left
 const PPS_MIN = 55;         // px per second, when a stage must scroll
@@ -242,7 +249,7 @@ export class Surang {
 
   respawn() {
     const st = this.L.stages[this.cur];
-    this.ball = { x: st.padStart + 0.2, y: st.padY + 0.4, vy: 0, quiet: 1, mode: 'live', failT: 0, moving: false };
+    this.ball = { x: st.padStart + 0.2, y: st.padY + 0.4, vy: 0, quiet: 1, sung: 0, speed: 0, mode: 'live', failT: 0, moving: false };
     this.trail = [];
     this.flash = null;
   }
@@ -317,24 +324,33 @@ export class Surang {
     if (voiced) {
       b.quiet = 0;
       b.vy = 0;
+      b.sung += dt;
+      // Just after a silence the ball rises back to the voice a little slower,
+      // so a short drop doesn't snap back up.
+      const tc = FOLLOW + (RETURN - FOLLOW) * Math.max(0, 1 - b.sung / RETURN_TIME);
       const target = Math.min(topY, Math.max(loc.inside ? -1e9 : floor, pitch.semis));
-      b.y += (target - b.y) * (1 - Math.exp(-dt / FOLLOW));
+      b.y += (target - b.y) * (1 - Math.exp(-dt / tc));
     } else {
+      if (b.quiet === 0) b.sung = 0;
       b.quiet += dt;
-      if (b.quiet > HANG) {
-        b.vy -= GRAVITY * dt;
-        b.y += b.vy * dt;
-      }
+      b.vy = Math.max(-FALL_MAX, b.vy - SINK * b.quiet * dt);
+      b.y += b.vy * dt;
       if (!loc.inside && b.y <= floor) { b.y = floor; b.vy = 0; }
     }
 
-    // Forward: while singing, or on its own across a silence (x) gap.
-    if (voiced || loc.gap) {
-      let nx = b.x + dt;
+    // Forward: while singing, or on its own across a silence (x) gap. The
+    // speed eases up and down rather than switching on and off.
+    const go = voiced || loc.gap;
+    b.speed = go ? Math.min(1, b.speed + dt / SPEED_UP) : Math.max(0, b.speed - dt / SLOW_DOWN);
+    if (b.speed > 0) {
+      let nx = b.x + b.speed * dt;
       // Wait at a tunnel mouth until the first swar is in tune.
       if (!loc.inside && loc.tunnel) {
         const gate = loc.tunnel.t0 - 2 * rx;
-        if (nx > gate && Math.abs(b.y - loc.tunnel.segs[0].n) > L.tol) nx = Math.max(b.x, gate);
+        if (nx > gate && Math.abs(b.y - loc.tunnel.segs[0].n) > L.tol) {
+          nx = Math.max(b.x, gate);
+          b.speed = 0;
+        }
       }
       if (this.done) nx = Math.min(nx, L.finalPad.b - 0.3);
       b.moving = voiced && nx > b.x;

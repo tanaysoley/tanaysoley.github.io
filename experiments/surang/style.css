@@ -55,6 +55,28 @@ button { cursor: pointer; }
 }
 .hud-btn.inline { position: static; }
 
+/* Title over the play area: "Sur" (the note) lit up, "ang" quieter. */
+.brand {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  height: 40px;
+  padding: 0 18px;
+  display: flex;
+  align-items: baseline;
+  line-height: 40px;
+  border-radius: 999px;
+  background: rgba(11, 47, 68, 0.6);
+  font-size: 24px;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 4;
+}
+.brand .sur { font-weight: 800; color: var(--accent); text-shadow: 0 0 14px rgba(249, 224, 140, 0.45); }
+.brand .ang { font-weight: 300; font-style: italic; color: #a8e6db; }
+
 .overlay {
   position: fixed;
   inset: 0;

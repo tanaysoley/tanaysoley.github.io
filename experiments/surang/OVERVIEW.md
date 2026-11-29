@@ -13,8 +13,11 @@ and its height is your pitch. Pitch detection, swar names and the tanpura come f
 - **Tunnel width** is the tolerance: ±40¢, ±25¢ or ±15¢. The drawn walls are offset by the ball's radius, so the
   ball touching a wall on screen is exactly when your pitch leaves the tolerance.
 - **Tempo:** 60, 80 or 110 bpm. It sets how long a beat's passage is.
-- **Quiet:** after 0.5 s of silence the ball starts to sink, gently at first (25 semitones/s²). With the mic's own ~0.15 s to notice silence, a full silence inside a medium tunnel fails after about 0.8 s. Inside a tunnel it hits the floor; on a pad it just
-  rests. Going quiet inside a tunnel also stops it moving, so keep singing until you're out.
+- **Quiet:** the mic holds your last pitch for 0.25 s, which bridges the detector's short dropouts. After that the
+  ball glides to a stop over 0.2 s and starts to sink, barely at first and then faster (its downward acceleration
+  grows with the silence), so a full silence inside a medium tunnel fails after about 0.9 s. Inside a tunnel it hits
+  the floor; on a pad it just rests. When you sing again it speeds back up over 0.12 s and eases back to your pitch.
+  Going quiet inside a tunnel stops it moving, so keep singing until you're out.
 - **Silence in a stage (x)** is an open gap with a pad underneath. The ball rolls across it on its own, at tempo,
   so you can breathe there.
 - **Entering a tunnel:** the ball waits at the mouth until you're singing the first swar within tolerance.
