@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b2f44">
+  <title>Surang · Sing through the tunnels</title>
+  <meta name="description" content="Sing to roll a ball through tunnels shaped like sargam phrases. Your pitch is its height.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Surang: sing to roll the ball through the tunnels"></canvas>
+
+  <button id="gear" class="hud-btn" aria-label="Settings">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2.1-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
+  </button>
+
+  <!-- Browsers need a tap before they'll open the microphone. -->
+  <div id="start" class="overlay start">
+    <button id="startBtn" class="start-btn" aria-label="Start: allow the microphone and sing">
+      <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 6-6.9h-2Z"/></svg>
+    </button>
+    <p id="startErr" class="err" hidden></p>
+  </div>
+
+  <div id="settings" class="overlay sheet" hidden>
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <div class="title"><span class="dev">सुरंग</span><span class="rom">Surang</span></div>
+        <button id="closeSettings" class="hud-btn inline" aria-label="Close settings">✕</button>
+      </div>
+
+      <p class="intro">Sing to roll the ball through the tunnels. It moves only while you sing, and its height is
+        your pitch. Touch a wall, or go quiet inside a tunnel, and you're back at the start of the stage. Breathe on
+        the pads. Tap a swar on the left edge to hear it.</p>
+
+      <section>
+        <h2>Your Sa</h2>
+        <div class="row">
+          <select id="saName" aria-label="Sa note"></select>
+          <select id="saOct" aria-label="Sa octave"></select>
+          <span id="saHz" class="muted"></span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Tunnel width</h2>
+        <div class="seg" id="widthSeg" role="radiogroup" aria-label="Tunnel width"></div>
+      </section>
+
+      <section>
+        <h2>Tempo</h2>
+        <div class="seg" id="tempoSeg" role="radiogroup" aria-label="Tempo"></div>
+      </section>
+
+      <section>
+        <h2>Tanpura</h2>
+        <div class="row">
+          <label class="switch"><input type="checkbox" id="tanpura"><span>Drone</span></label>
+          <input id="tanpuraVol" type="range" min="0" max="1" step="0.05" aria-label="Tanpura volume">
+        </div>
+      </section>
+
+      <section>
+        <h2>Letters</h2>
+        <div class="seg" id="scriptSeg" role="radiogroup" aria-label="Letters"></div>
+      </section>
+
+      <section>
+        <h2>Mic sensitivity</h2>
+        <div class="row">
+          <input id="gate" type="range" min="-75" max="-25" step="1" aria-label="Quietest sound that counts">
+          <span id="gateVal" class="muted"></span>
+        </div>
+        <p class="hint">Lower it if your singing isn't picked up; raise it if background noise moves the ball.</p>
+      </section>
+
+      <section>
+        <h2>Stages <span class="muted">· tap one to play it</span></h2>
+        <p id="stageErr" class="err" hidden></p>
+        <div id="stageList" class="stage-list"></div>
+        <p class="hint">Stages come from <code>stages.txt</code>.</p>
+      </section>
+
+      <a class="back" href="/experiments/">← All experiments</a>
+    </div>
+  </div>
+
+  <div id="result" class="overlay center" hidden>
+    <div class="card">
+      <div id="resultBody"></div>
+      <div class="actions">
+        <button id="again" class="primary">Play again</button>
+        <button id="resultSettings" class="ghost">Stages</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

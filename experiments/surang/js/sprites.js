@@ -1,4 +1,4 @@
-// Sprites for Surang. A theme lives in sprites/<theme>/ with a theme.json
+// Sprites for Surang. A theme lives in experiments/surang/sprites/<theme>/ with a theme.json
 // listing the PNGs it provides. Anything a theme doesn't provide (or the
 // whole set, for the built-in "placeholder" theme) is drawn here in code, so
 // the game always runs. See sprites/README.md for sizes and orientation.
@@ -6,15 +6,15 @@
 export const SPRITE_NAMES = [
   'rock', 'passage', 'edge', 'corner-out', 'corner-in',
   'ball-idle', 'ball-sing', 'ball-hit',
-  'pad', 'exit', 'spark',
+  'exit', 'spark',
   'bg-sky', 'bg-far', 'bg-near',
 ];
 
 const DEFAULT_CONFIG = {
   tile: 160,        // CSS px one rock/passage texture tile covers
   edge: 12,         // CSS px thickness of the wall trim
-  padTop: 0,        // fraction of pad.png's height above its walkable surface
   ballFill: 0.7,    // fraction of the ball sprite's width the ball itself fills
+  parallaxMirror: false, // mirror every other copy of bg-far / bg-near (for art that doesn't tile)
   lane: 'rgba(255,255,255,0.05)',
   laneLine: 'rgba(255,255,255,0.10)',
   laneTarget: 'rgba(255,207,90,0.13)',
@@ -22,6 +22,7 @@ const DEFAULT_CONFIG = {
   labelTarget: '#ffcf5a',
   gutter: 'rgba(8,12,32,0.82)',
   trail: 'rgba(255,207,90,0.55)',
+  seam: 'rgba(255,255,255,0.28)',
   fail: '#ff5a5a',
 };
 
@@ -222,20 +223,6 @@ const PLACEHOLDERS = {
     g.moveTo(S * 0.42, S * 0.42); g.lineTo(S * 0.5, S * 0.58); g.lineTo(S * 0.44, S * 0.7);
     g.moveTo(S * 0.5, S * 0.58); g.lineTo(S * 0.62, S * 0.62);
     g.stroke();
-    return c;
-  },
-
-  // The top edge of the image is the surface the ball rests on.
-  pad: () => {
-    const [c, g] = canvas(192, 48);
-    g.fillStyle = '#4b5a9c';
-    g.beginPath();
-    g.moveTo(0, 0); g.lineTo(192, 0); g.lineTo(176, 40); g.lineTo(16, 40); g.closePath();
-    g.fill();
-    g.fillStyle = '#7f8fd6';
-    g.fillRect(0, 0, 192, 6);
-    g.fillStyle = '#34407a';
-    g.fillRect(24, 22, 144, 4);
     return c;
   },
 

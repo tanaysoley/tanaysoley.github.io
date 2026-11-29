@@ -1,0 +1,30 @@
+# Surang stages: one stage per line, played top to bottom.
+#
+#   s r g m p d n      Sa Re Ga Ma Pa Dha Ni (shuddh), middle octave
+#   r' g' d' n'        komal Re, Ga, Dha, Ni
+#   m'                 teevra Ma
+#   s+ s++  s- s--     one or two octaves higher / lower
+#   s2 s3              held for 2 or 3 beats (one beat is the default)
+#   s/2 s/3 s/4        half, a third, a quarter of a beat (s3/2 = 1½ beats)
+#   x x2 x/2           silence: a gap in the tunnel, 1, 2 or ½ beats long
+#
+# Marks combine before the length: d'-2 is komal Dha, lower octave, 2 beats.
+# Anything after a # is a comment.
+
+s r g2
+s r x s r x s r x
+s r g2 r s2
+s r g m2
+s r g m2 g r s2
+s r g m p2
+s r g m p2 m g r s2
+s r g m p d2
+s r g m p d n2
+s r g m p d n s+2
+s+ n d p m g r s2
+
+# Pairs, with a breath in the middle
+s r r g g m2 x m g g r r s2
+
+# Halves and a long Sa
+s/2 r/2 g/2 m/2 p2 m/2 g/2 r/2 s3

@@ -1,0 +1,20 @@
+{
+  "files": ["rock.png", "passage.png", "edge.png", "corner-out.png", "corner-in.png",
+            "ball-idle.png", "ball-sing.png", "ball-hit.png", "exit.png", "spark.png",
+            "bg-sky.png", "bg-far.png", "bg-near.png"],
+  "config": {
+    "tile": 200,
+    "edge": 12,
+    "ballFill": 0.6,
+    "parallaxMirror": false,
+    "lane": "rgba(168,230,219,0.06)",
+    "laneLine": "rgba(168,230,219,0.16)",
+    "laneTarget": "rgba(249,224,140,0.2)",
+    "label": "#A8E6DB",
+    "labelTarget": "#F9E08C",
+    "gutter": "rgba(11,47,68,0.82)",
+    "trail": "rgba(228,87,62,0.7)",
+    "seam": "rgba(168,230,219,0.45)",
+    "fail": "#E4573E"
+  }
+}
