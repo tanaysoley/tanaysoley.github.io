@@ -11,6 +11,15 @@
 # Marks combine before the length: d'-2 is komal Dha, lower octave, 2 beats.
 # Anything after a # is a comment.
 
+# The seven surs, one at a time
+s3
+r3
+g3
+m3
+p3
+d3
+n3
+
 s r g2
 s r x s r x s r x
 s r g2 r s2
